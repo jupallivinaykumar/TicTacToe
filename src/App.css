@@ -1,38 +1,101 @@
 .App {
   text-align: center;
+  margin-top: 50px;
+  font-family: 'Segoe UI', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.mode-buttons button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.board {
+  display:grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 8px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  margin-top: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.square {
+  width: 80px;
+  height: 80px;
+  font-size: 30px;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  background-color: #e2ab83fc;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.square:hover {
+  background-color: #4a654d;
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 15px;
+  font-size: 16px;
+  color: rgb(200, 255, 0);
+  background-color: rgb(89, 92, 71);
+}
+
+
+.tie-message {
+  color: #ff6600;
+  font-weight: bold;
+}
+
+/* Base style for both themes */
+.menu-container {
+  border: 3px solid;
+  border-radius: 15px;
+  padding: 40px 30px;
+  width: 320px;
+  margin: 100px auto;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* 🎯 Light Mode (default) */
+@media (prefers-color-scheme: light) {
+  .menu-container {
+    background-color: #acac83;
+    border-color: #08ec00;
+    color: #000000;
   }
-  to {
-    transform: rotate(360deg);
+
+  .mode-buttons button {
+    background-color: #cbc1bd;
+    border: 2px solid #a1b629;
+    color: #222;
+  }
+
+  .mode-buttons button:hover {
+    background-color: #6e3838;
+  }
+}
+
+/* 🌙 Dark Mode (system-based) */
+@media (prefers-color-scheme: dark) {
+  .menu-container {
+    background-color: #1e1e1e;
+    border-color: #915555;
+    color: #df7171;
+    box-shadow: 0 6px 15px rgba(255, 255, 255, 0.1);
+  }
+
+  .mode-buttons button {
+    background-color: #333;
+    border: 2px solid #ccc;
+    color: #a90303;
+  }
+
+  .mode-buttons button:hover {
+    background-color: #dac102;
   }
 }
